@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Infield Sports Intelligence Layer — All Workflows</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+@font-face { font-family:'Butler'; src:url('https://cdn.jsdelivr.net/gh/nicholasgriffintn/butler-font@main/Butler_Regular.woff2') format('woff2'); font-weight:400; }
+@font-face { font-family:'Butler'; src:url('https://cdn.jsdelivr.net/gh/nicholasgriffintn/butler-font@main/Butler_Bold.woff2') format('woff2'); font-weight:700; }
+
+:root {
+  --cream: #0F1923; --cream-dark: #0A1218; --white: #FFFFFF;
+  --black: #FFFFFF; --text: #E2E8F0; --text-mid: #94A3B8; --text-dim: #64748B;
+  --teal: #3B82F6; --teal-dark: #2563EB; --teal-deep: #1D4ED8;
+  --teal-light: #60A5FA; --teal-bright: #93C5FD; --teal-pale: rgba(59,130,246,0.08);
+  --cyan: #06B6D4; --emerald: #10B981;
+  --whatsapp-dark: #0B141A; --whatsapp-bubble-out: #005C4B; --whatsapp-bubble-in: #1F2C34;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+body { background:#0F1923; color:var(--text); font-family:'Plus Jakarta Sans',sans-serif; line-height:1.6; }
+
+@media print {
+  .page-break { page-break-before:always; }
+  .no-print { display:none !important; }
+  body { background:#fff; }
+  .workflow-page { box-shadow:none !important; border:none !important; }
+}
+
+/* ═══════════ COVER ═══════════ */
+.cover {
+  min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center;
+  text-align:center; padding:80px 60px; background:linear-gradient(180deg, #0A1218 0%, #0F1923 50%, #111D2A 100%);
+  position:relative; overflow:hidden;
+}
+.cover::before {
+  content:''; position:absolute; inset:0;
+  background:radial-gradient(ellipse 600px 400px at 50% 40%, rgba(59,130,246,0.08) 0%, transparent 70%),
+    radial-gradient(ellipse 400px 300px at 30% 60%, rgba(6,182,212,0.05) 0%, transparent 60%);
+}
+.cover-logo { height:50px; margin-bottom:16px; position:relative; filter:brightness(1.2); }
+.cover-subtitle { font-size:11px; color:var(--teal); font-weight:700; letter-spacing:3px; text-transform:uppercase; margin-bottom:50px; position:relative; }
+.cover h1 { font-family:'Butler',serif; font-size:48px; color:var(--black); margin-bottom:16px; line-height:1.15; position:relative; }
+.cover h1 em { font-style:normal; color:var(--teal); }
+.cover p { font-size:18px; color:var(--text-mid); max-width:600px; line-height:1.7; margin-bottom:50px; position:relative; }
+.cover-flows { display:flex; gap:20px; flex-wrap:wrap; justify-content:center; position:relative; }
+.cover-flow-chip {
+  padding:12px 24px; background:rgba(255,255,255,0.04); border:1px solid rgba(59,130,246,0.2);
+  border-radius:12px; font-size:13px; font-weight:600; color:var(--teal-light);
+  display:flex; align-items:center; gap:8px;
+}
+.cover-flow-chip .num { width:24px; height:24px; border-radius:50%; background:var(--teal); color:#fff; font-size:11px; font-weight:800; display:flex; align-items:center; justify-content:center; }
+.cover-date { margin-top:60px; font-size:12px; color:var(--text-dim); position:relative; }
+
+/* ═══════════ WORKFLOW PAGE ═══════════ */
+.workflow-page { padding:50px 60px; max-width:1000px; margin:0 auto; }
+.workflow-header { margin-bottom:40px; padding-bottom:20px; border-bottom:2px solid var(--teal); }
+.workflow-num { font-size:11px; font-weight:700; color:var(--teal); letter-spacing:3px; text-transform:uppercase; margin-bottom:6px; }
+.workflow-title { font-family:'Butler',serif; font-size:34px; color:var(--black); margin-bottom:10px; }
+.workflow-desc { font-size:15px; color:var(--text-mid); line-height:1.7; }
+
+/* ═══════════ OVERVIEW SECTION ═══════════ */
+.overview-section { margin-bottom:40px; }
+.overview-section h3 { font-family:'Butler',serif; font-size:22px; color:var(--black); margin-bottom:20px; }
+.overview-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+.overview-node {
+  display:flex; align-items:flex-start; gap:12px; padding:14px 16px;
+  background:rgba(255,255,255,0.03); border-radius:10px; border-left:3px solid var(--teal);
+}
+.overview-node-num {
+  width:28px; height:28px; border-radius:50%; background:var(--teal); color:#fff;
+  font-size:11px; font-weight:800; display:flex; align-items:center; justify-content:center; flex-shrink:0;
+}
+.overview-node h5 { font-size:13px; font-weight:700; color:var(--black); margin-bottom:2px; }
+.overview-node span { font-size:11px; color:var(--text-dim); line-height:1.4; }
+.overview-outcome {
+  margin-top:16px; padding:14px 18px; background:linear-gradient(135deg,rgba(59,130,246,0.06),rgba(6,182,212,0.04));
+  border-radius:10px; border:1px solid rgba(59,130,246,0.15);
+}
+.overview-outcome h5 { font-size:10px; font-weight:800; color:var(--teal); letter-spacing:1px; text-transform:uppercase; margin-bottom:4px; }
+.overview-outcome p { font-size:12px; color:var(--text-mid); line-height:1.5; }
+
+/* ═══════════ COMPARISON ═══════════ */
+.comparison-section { margin-bottom:40px; }
+.comparison-section h3 { font-family:'Butler',serif; font-size:22px; color:var(--black); margin-bottom:20px; }
+.comparison-grid { display:grid; grid-template-columns:1fr 1fr; gap:0; border-radius:12px; overflow:hidden; border:1px solid rgba(255,255,255,0.08); }
+.comparison-col { padding:20px; }
+.comparison-col.manual { background:rgba(220,38,38,0.04); }
+.comparison-col.ai { background:rgba(59,130,246,0.04); }
+.comparison-col-title { font-size:11px; font-weight:800; letter-spacing:0.5px; text-transform:uppercase; margin-bottom:14px; padding-bottom:8px; border-bottom:2px solid; }
+.comparison-col.manual .comparison-col-title { color:#F87171; border-color:rgba(248,113,113,0.3); }
+.comparison-col.ai .comparison-col-title { color:var(--teal); border-color:var(--teal-bright); }
+.comparison-item { display:flex; gap:8px; margin-bottom:8px; font-size:12px; color:var(--text-mid); line-height:1.5; }
+.comparison-metrics {
+  display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-top:16px;
+  padding:16px; background:linear-gradient(135deg,rgba(59,130,246,0.06),rgba(6,182,212,0.04)); border-radius:10px;
+}
+.metric { text-align:center; }
+.metric .val { font-size:22px; font-weight:800; color:var(--teal); font-family:'Butler',serif; }
+.metric .label { font-size:10px; color:var(--text-dim); margin-top:2px; }
+
+/* ═══════════ STEP ═══════════ */
+.step-section { margin-bottom:36px; }
+.step-header { display:flex; align-items:center; gap:14px; margin-bottom:16px; }
+.step-num {
+  padding:6px 14px; background:var(--teal); color:#fff; border-radius:8px;
+  font-size:11px; font-weight:800; letter-spacing:1px;
+}
+.step-title { font-family:'Butler',serif; font-size:20px; color:var(--black); }
+.step-desc { font-size:13px; color:var(--text-mid); line-height:1.7; margin-bottom:14px; }
+.step-tags { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:16px; }
+.tag { padding:4px 12px; border-radius:14px; font-size:10px; font-weight:600; }
+.tag.gold { background:var(--teal-pale); color:var(--teal-light); border:1px solid rgba(59,130,246,0.15); }
+.tag.normal { background:rgba(255,255,255,0.03); color:var(--text-dim); border:1px solid rgba(255,255,255,0.06); }
+
+/* ═══════════ WHATSAPP MOCKUP ═══════════ */
+.wa-frame { width:340px; background:var(--whatsapp-dark); border-radius:20px; overflow:hidden; border:2px solid rgba(255,255,255,0.06); }
+.wa-top { background:#1F2C34; padding:10px 14px; display:flex; align-items:center; gap:10px; }
+.wa-avatar { width:32px; height:32px; border-radius:50%; background:linear-gradient(135deg,var(--teal),var(--cyan)); display:flex; align-items:center; justify-content:center; color:#fff; font-size:13px; font-weight:700; }
+.wa-info h4 { font-size:13px; color:#E9EDEF; font-weight:500; }
+.wa-info span { font-size:10px; color:#8696A0; }
+.wa-msgs { padding:12px; display:flex; flex-direction:column; gap:5px; background:#0B141A; }
+.wa-msg { max-width:85%; padding:7px 10px; border-radius:8px; font-size:12px; line-height:1.5; color:#E9EDEF; }
+.wa-msg.in { background:var(--whatsapp-bubble-in); align-self:flex-start; border-top-left-radius:3px; }
+.wa-msg.out { background:var(--whatsapp-bubble-out); align-self:flex-end; border-top-right-radius:3px; }
+.wa-msg.doc { border-left:3px solid #25D366; padding-left:8px; }
+.wa-msg .time { font-size:9px; color:rgba(255,255,255,0.4); text-align:right; margin-top:3px; }
+.wa-msg .check { color:#53BDEB; }
+
+/* ═══════════ DASHBOARD MOCKUP ═══════════ */
+.dash-frame { background:#111D2A; border-radius:12px; border:1px solid rgba(255,255,255,0.06); overflow:hidden; }
+.dash-titlebar { background:#0A1218; padding:10px 16px; display:flex; align-items:center; gap:6px; border-bottom:1px solid rgba(255,255,255,0.04); }
+.dot { width:8px; height:8px; border-radius:50%; }
+.dot.r { background:#FF5F57; } .dot.y { background:#FFBD2E; } .dot.g { background:#28C840; }
+.dash-titlebar span { font-size:11px; color:var(--text-dim); margin-left:8px; font-weight:600; }
+.dash-body { padding:16px; }
+.task { display:flex; align-items:center; gap:10px; padding:10px 12px; background:rgba(255,255,255,0.03); border-radius:8px; margin-bottom:6px; border-left:3px solid var(--teal); }
+.task-icon { width:28px; height:28px; border-radius:8px; background:rgba(255,255,255,0.06); display:flex; align-items:center; justify-content:center; font-size:14px; flex-shrink:0; }
+.task-content h5 { font-size:12px; font-weight:600; color:var(--black); }
+.task-content span { font-size:10px; color:var(--text-dim); }
+.task-status { padding:3px 8px; border-radius:8px; font-size:9px; font-weight:700; text-transform:uppercase; }
+.task-status.done { background:rgba(16,185,129,0.1); color:#34D399; }
+.task-status.running { background:rgba(59,130,246,0.1); color:#60A5FA; }
+.task-status.pending { background:rgba(245,158,11,0.1); color:#FBBF24; }
+
+/* ═══════════ GDOC MOCKUP ═══════════ */
+.gdoc-frame { background:#111D2A; border-radius:12px; border:1px solid rgba(255,255,255,0.06); overflow:hidden; }
+.gdoc-toolbar { background:#0A1218; padding:8px 14px; border-bottom:1px solid rgba(255,255,255,0.06); display:flex; align-items:center; gap:8px; font-size:13px; color:var(--text-mid); }
+.gdoc-body { padding:24px 32px; color:var(--text); font-size:12px; line-height:1.8; }
+.gdoc-body h4 { font-family:'Butler',serif; font-size:18px; text-align:center; margin-bottom:14px; color:var(--black); }
+.gdoc-highlight { background:rgba(59,130,246,0.15); padding:1px 3px; border-radius:2px; color:var(--teal-light); font-weight:600; }
+
+/* ═══════════ STICKY TAB NAV ═══════════ */
+.tab-nav {
+  position:fixed; top:0; left:0; right:0; z-index:100;
+  background:rgba(15,25,35,0.97); backdrop-filter:blur(20px);
+  border-bottom:1px solid rgba(255,255,255,0.06);
+  transform:translateY(-100%); transition:transform 0.3s ease;
+}
+.tab-nav.visible { transform:translateY(0); }
+.tab-nav-top {
+  display:flex; align-items:center; justify-content:space-between;
+  padding:10px 24px 0;
+}
+.tab-nav-logo { height:30px; filter:brightness(1.2); }
+.tab-nav-back { font-size:11px; color:var(--text-dim); text-decoration:none; font-weight:600; }
+.tab-nav-back:hover { color:var(--teal); }
+.tab-links {
+  display:flex; gap:0; overflow-x:auto; -webkit-overflow-scrolling:touch;
+  scrollbar-width:none; padding:0 24px;
+}
+.tab-links::-webkit-scrollbar { display:none; }
+.tab-link {
+  flex-shrink:0; padding:12px 20px; font-size:12px; font-weight:600;
+  color:var(--text-dim); text-decoration:none; border-bottom:2.5px solid transparent;
+  transition:all 0.3s; white-space:nowrap; text-align:center;
+}
+.tab-link:hover { color:var(--teal-light); }
+.tab-link.active { color:var(--teal-light); border-bottom-color:var(--teal); }
+.tab-link .tab-icon { display:block; font-size:16px; margin-bottom:2px; }
+.tab-link .tab-label { display:block; font-size:11px; }
+
+/* ═══════════ SCROLL ANIMATIONS ═══════════ */
+.fade-up {
+  opacity:0; transform:translateY(30px);
+  transition:opacity 0.6s ease, transform 0.6s ease;
+}
+.fade-up.visible { opacity:1; transform:translateY(0); }
+.fade-up:nth-child(2) { transition-delay:0.1s; }
+.fade-up:nth-child(3) { transition-delay:0.15s; }
+.fade-up:nth-child(4) { transition-delay:0.2s; }
+.fade-up:nth-child(5) { transition-delay:0.25s; }
+.fade-up:nth-child(6) { transition-delay:0.3s; }
+
+.overview-node { transition:transform 0.3s ease, box-shadow 0.3s ease; cursor:default; }
+.overview-node:hover { transform:translateX(6px); box-shadow:0 4px 20px rgba(59,130,246,0.1); }
+.metric .val { transition:transform 0.3s ease; }
+.metric:hover .val { transform:scale(1.1); }
+.step-section { transition:transform 0.3s ease; }
+.step-section:hover { transform:translateY(-2px); }
+
+.wa-msg { animation:msgSlide 0.4s ease-out backwards; }
+.wa-msg:nth-child(1) { animation-delay:0.1s; }
+.wa-msg:nth-child(2) { animation-delay:0.2s; }
+.wa-msg:nth-child(3) { animation-delay:0.3s; }
+.wa-msg:nth-child(4) { animation-delay:0.4s; }
+.wa-msg:nth-child(5) { animation-delay:0.5s; }
+.wa-msg:nth-child(6) { animation-delay:0.6s; }
+@keyframes msgSlide { from { opacity:0; transform:translateY(10px) scale(0.95); } to { opacity:1; transform:translateY(0) scale(1); } }
+
+.task { animation:taskIn 0.4s ease-out backwards; }
+.task:nth-child(1) { animation-delay:0.1s; }
+.task:nth-child(2) { animation-delay:0.15s; }
+.task:nth-child(3) { animation-delay:0.2s; }
+.task:nth-child(4) { animation-delay:0.25s; }
+.task:nth-child(5) { animation-delay:0.3s; }
+.task:nth-child(6) { animation-delay:0.35s; }
+.task:nth-child(7) { animation-delay:0.4s; }
+.task:nth-child(8) { animation-delay:0.45s; }
+@keyframes taskIn { from { opacity:0; transform:translateX(-15px); } to { opacity:1; transform:translateX(0); } }
+
+.cover-flow-chip { transition:all 0.3s ease; }
+.cover-flow-chip:hover { transform:translateY(-3px); box-shadow:0 6px 24px rgba(59,130,246,0.2); border-color:var(--teal); }
+
+.comparison-col.ai { transition:box-shadow 0.3s ease; }
+.comparison-col.ai:hover { box-shadow:inset 0 0 30px rgba(59,130,246,0.06); }
+
+/* ═══════════ RESPONSIVE ═══════════ */
+@media(max-width:768px) {
+  .cover { padding:100px 24px 60px; }
+  .cover h1 { font-size:32px; }
+  .cover p { font-size:15px; }
+  .cover-flows { flex-direction:column; align-items:center; gap:10px; }
+  .cover-flow-chip { font-size:12px; padding:10px 18px; }
+
+  .workflow-page { padding:30px 20px; }
+  .workflow-title { font-size:24px; }
+  .workflow-desc { font-size:13px; }
+
+  .overview-grid { grid-template-columns:1fr; gap:10px; }
+  .overview-node { padding:10px 12px; }
+
+  .comparison-grid { grid-template-columns:1fr; }
+  .comparison-col { padding:16px; }
+  .comparison-metrics { grid-template-columns:repeat(2,1fr); }
+
+  .step-header { flex-direction:column; align-items:flex-start; gap:8px; }
+  .step-title { font-size:18px; }
+  .step-desc { font-size:12px; }
+
+  .wa-frame { width:100%; max-width:340px; }
+  .dash-frame, .gdoc-frame { width:100%; }
+  .gdoc-body { padding:16px 20px; }
+
+  .tab-nav-top { padding:8px 16px 0; }
+  .tab-links { padding:0 16px; }
+  .tab-link { padding:10px 14px; font-size:11px; }
+  .tab-nav-logo { height:24px; }
+
+  .overview-section h3, .comparison-section h3 { font-size:18px; }
+  .metric .val { font-size:18px; }
+}
+
+@media(max-width:400px) {
+  .cover h1 { font-size:26px; }
+  .workflow-page { padding:24px 16px; }
+  .workflow-title { font-size:20px; }
+  .comparison-metrics { grid-template-columns:repeat(2,1fr); gap:8px; }
+  .metric .val { font-size:16px; }
+  .wa-msg { font-size:11px; }
+}
+</style>
+</head>
+<body>
+
+<nav class="tab-nav no-print" id="tabNav">
+  <div class="tab-nav-top">
+    <a href="index.html" class="tab-nav-back">← Back</a>
+    <img src="https://infieldsports.tech/_next/static/media/logo.cacde647.svg" class="tab-nav-logo" alt="Infield Sports">
+  </div>
+  <div class="tab-links" id="tabLinks">
+    <a href="#flow-1" class="tab-link active" data-flow="flow-1"><span class="tab-icon">👥</span><span class="tab-label">Crew Deploy</span></a>
+    <a href="#flow-2" class="tab-link" data-flow="flow-2"><span class="tab-icon">⛽</span><span class="tab-label">Diesel Mgmt</span></a>
+    <a href="#flow-3" class="tab-link" data-flow="flow-3"><span class="tab-icon">📺</span><span class="tab-label">LED Health</span></a>
+    <a href="#flow-4" class="tab-link" data-flow="flow-4"><span class="tab-icon">✈️</span><span class="tab-label">Travel & Logistics</span></a>
+  </div>
+</nav>
+
+<!-- COVER PAGE -->
+<div class="cover" style="padding-top:120px;">
+  <img src="https://infieldsports.tech/_next/static/media/logo.cacde647.svg" class="cover-logo" alt="Infield Sports">
+  <div class="cover-subtitle">Intelligence Layer</div>
+  <h1>AI Operations <em>Workflows</em></h1>
+  <p>Complete workflow documentation showing how the Intelligence Layer automates every department — from match crew deployment to multi-venue logistics.</p>
+  <div class="cover-flows">
+    <div class="cover-flow-chip"><span class="num">1</span> Match Crew Deployment</div>
+    <div class="cover-flow-chip"><span class="num">2</span> Diesel & Generator</div>
+    <div class="cover-flow-chip"><span class="num">3</span> LED Equipment Health</div>
+    <div class="cover-flow-chip"><span class="num">4</span> Travel & Logistics</div>
+  </div>
+  <div class="cover-date">Infield Sports • March 2026 • Confidential</div>
+</div>
+
+<div id="content"></div>
+
+<script>
+const flows=[
+{id:"flow-1",title:"Match Crew Deployment & Notifications",dept:"Operations & Workforce",desc:"AI ingests match schedule sheets via RAG, auto-assigns crew to venues, sends notifications to every team member, and gives leadership a real-time roster on WhatsApp.",
+overview:[
+{num:"1",title:"Schedule Uploaded",desc:"Match schedule sheet uploaded — RAG ingests venues, dates, requirements"},
+{num:"2",title:"Auto-Assignment",desc:"AI maps crew to stadiums based on role, location, availability"},
+{num:"3",title:"Crew Notifications",desc:"Each crew member gets WhatsApp alert with venue, role, timing"},
+{num:"4",title:"Check-in & Confirmation",desc:"Crew confirms attendance via WhatsApp — AI tracks responses"},
+{num:"5",title:"CEO Dashboard Query",desc:"Murali asks 'Who's going today?' — gets instant crew roster"},
+{num:"6",title:"Match Day Tracking",desc:"Live status: en route, arrived, setup complete"}
+],outcome:"Zero missed assignments. CEO gets instant crew visibility. 100% notification delivery.",
+manual:[
+{icon:"❌",text:"Coordinator manually calls each crew member for every match"},
+{icon:"❌",text:"Schedule changes communicated via phone tree — takes hours"},
+{icon:"❌",text:"No single view of who's assigned where today"},
+{icon:"❌",text:"Crew arrives at wrong venue or wrong time — 12% error rate"},
+{icon:"❌",text:"CEO has to make 5+ calls to know today's deployments"}
+],ai:[
+{icon:"✅",text:"Auto-assignment from schedule sheet in seconds"},
+{icon:"✅",text:"WhatsApp notifications with full venue details"},
+{icon:"✅",text:"Real-time confirmation tracking"},
+{icon:"✅",text:"CEO queries roster via WhatsApp — instant response"},
+{icon:"✅",text:"Live match-day status tracking"}
+],metrics:[{val:"0%",label:"Missed Assignments"},{val:"30sec",label:"Notification Time"},{val:"100%",label:"Crew Visibility"},{val:"4x",label:"Faster Coordination"}],
+steps:[
+{num:"STEP 01",title:"Schedule Upload → Auto-Assignment",desc:"Operations uploads the IPL/tournament match schedule. RAG parses it and auto-assigns crew based on roles and availability.",goldTag:"RAG Ingestion",tags:["RAG","Auto-Assign"],mockup:"whatsapp",wa:{contact:"Infield Ops Bot",sub:"Schedule Update",msgs:[
+{t:"out",text:"📋 New Schedule Processed!\n\nIPL 2026 — Week 12\n━━━━━━━━━━━━\n\n🏟️ Mar 14 — CSK vs MI\n📍 MA Chidambaram Stadium\n🕐 7:30 PM\n\n🏟️ Mar 15 — RCB vs DC\n📍 M. Chinnaswamy Stadium\n🕐 7:30 PM\n\n🏟️ Mar 16 — KKR vs SRH\n📍 Eden Gardens\n🕐 3:30 PM\n\n✅ 14 crew auto-assigned\n⚠️ 2 conflicts flagged",time:"9:00 AM"},
+{t:"in",text:"Show me the conflicts"},
+{t:"out",text:"⚠️ Conflicts:\n\n1. Ravi K. — assigned Chennai & Bangalore (back-to-back, no travel time)\n➡️ Swapped with Karthik S. for Bangalore\n\n2. Deepa M. — on leave Mar 16\n➡️ Assigned Priya R. for Eden Gardens\n\n✅ All resolved. Approve?",time:"9:02 AM"},
+{t:"in",text:"Approved 👍"}
+]}},
+{num:"STEP 02",title:"Crew Notification — Venue Details",desc:"Each crew member gets a personalized WhatsApp notification with their assignment, venue, role, and reporting time.",goldTag:"Auto-Notify",tags:["WhatsApp API","Personalization"],mockup:"whatsapp",wa:{contact:"Suresh M.",sub:"LED Technician",msgs:[
+{t:"out",text:"Hi Suresh! 🏏\n\n📋 Match Assignment:\n🏟️ MA Chidambaram Stadium, Chennai\n📅 Saturday, Mar 14\n🕐 Report by: 2:00 PM\n⚡ Match: 7:30 PM (CSK vs MI)\n\n🔧 Your Role: LED Perimeter Setup\n👤 Team Lead: Venkat R.\n📞 +91 99887 76655\n\n📍 Gate 4 — Crew Entry\n🅿️ Staff parking: Lot B\n📎 Venue_Map_Chepauk.pdf",time:"9:10 AM"},
+{t:"in",text:"Confirmed ✅ Will be there by 2 PM"},
+{t:"out",text:"✅ Logged! See you at Chepauk 🏟️",time:"9:12 AM"}
+]}},
+{num:"STEP 03",title:"CEO WhatsApp Query — Today's Roster",desc:"Murali asks on WhatsApp who's deployed today. AI instantly shows the full crew roster across all venues.",goldTag:"CEO Dashboard",tags:["RAG Query","Real-Time"],mockup:"whatsapp",wa:{contact:"Murali (CEO)",sub:"Infield Ops Bot",msgs:[
+{t:"in",text:"Who's going to matches today?"},
+{t:"out",text:"🏏 Today's Deployments — Mar 14\n━━━━━━━━━━━━\n\n🏟️ MA Chidambaram, Chennai\n   CSK vs MI • 7:30 PM\n   👥 6 crew deployed:\n   • Suresh M. — LED Perimeter\n   • Venkat R. — Team Lead\n   • Anitha S. — Content Manager\n   • Ravi K. — Software Ops\n   • Priya L. — Kshetra Scoring\n   • Dinesh P. — Generator & Power\n   ✅ 5 confirmed | ⏳ 1 pending\n\n🏟️ Wankhede, Mumbai\n   GT vs LSG • 7:30 PM\n   👥 5 crew deployed:\n   • Karthik S. — Team Lead\n   • Meena R. — LED Setup\n   • Ajay V. — BrihManas Ops\n   • Sita K. — Content\n   • Ramesh D. — Power\n   ✅ All confirmed",time:"8:30 AM"},
+{t:"in",text:"Dinesh hasn't confirmed yet?"},
+{t:"out",text:"Pinging Dinesh now...\n\n📞 Auto-reminder sent.\n⏰ Will escalate to Venkat if no response by 11 AM.",time:"8:31 AM"}
+]}},
+{num:"STEP 04",title:"Live Match Day Tracking",desc:"Real-time status board showing crew arrival, setup progress, and any issues across all active venues.",goldTag:"Live Tracking",tags:["Real-Time","Dashboard"],mockup:"dashboard",dash:{title:"Match Day — Live Status",tasks:[
+{icon:"🏟️",title:"Chepauk, Chennai — CSK vs MI",sub:"6/6 crew arrived • Setup 75%",s:"running"},
+{icon:"✅",title:"Suresh M. — LED Perimeter",sub:"Arrived 1:45 PM • Setup in progress",s:"done"},
+{icon:"✅",title:"Anitha S. — Content Manager",sub:"BrihManas loaded • 42 sponsor creatives",s:"done"},
+{icon:"🔄",title:"Ravi K. — Kshetra Software",sub:"Calibrating scoring templates",s:"running"},
+{icon:"✅",title:"Dinesh P. — Generator",sub:"DG set running • Diesel: 85% full",s:"done"},
+{icon:"🏟️",title:"Wankhede, Mumbai — GT vs LSG",sub:"5/5 crew arrived • Setup 90%",s:"running"},
+{icon:"✅",title:"All systems — Go",sub:"LED test pass • BrihManas synced • Kshetra live",s:"done"}
+]}}
+]},
+{id:"flow-2",title:"Diesel & Generator Management",dept:"Power & Operations",desc:"Post-match diesel reporting automated via WhatsApp. AI detects anomalies, flags leakage, and optimizes fuel allocation across venues using LLM analysis.",
+overview:[
+{num:"1",title:"Post-Match Report",desc:"Crew submits diesel readings via WhatsApp — photos + numbers"},
+{num:"2",title:"AI Logs & Validates",desc:"OCR reads meter photos, cross-checks with expected consumption"},
+{num:"3",title:"Anomaly Detection",desc:"LLM flags unusual consumption — possible leakage or theft"},
+{num:"4",title:"Dashboard Updated",desc:"Real-time diesel dashboard across all venues and generators"},
+{num:"5",title:"Optimization Insights",desc:"AI suggests optimal fuel allocation for upcoming matches"},
+{num:"6",title:"Monthly Report",desc:"Auto-generated report with trends, costs, and recommendations"}
+],outcome:"30% reduction in diesel waste. Leakage detected within 1 match cycle. Zero manual paperwork.",
+manual:[
+{icon:"❌",text:"Post-match paper forms — 20+ fields, often illegible"},
+{icon:"❌",text:"Data entry into Excel takes 2-3 days per venue"},
+{icon:"❌",text:"Leakage discovered only during monthly audits"},
+{icon:"❌",text:"No venue-to-venue consumption comparison"},
+{icon:"❌",text:"Overfilling common — no predictive allocation"}
+],ai:[
+{icon:"✅",text:"WhatsApp photo → auto-logged in 30 seconds"},
+{icon:"✅",text:"Real-time dashboard updated after every match"},
+{icon:"✅",text:"Anomaly flagged within hours, not months"},
+{icon:"✅",text:"Cross-venue comparison and benchmarking"},
+{icon:"✅",text:"AI predicts exact diesel needs per venue"}
+],metrics:[{val:"30%",label:"Less Waste"},{val:"1 day",label:"Leak Detection"},{val:"0",label:"Paper Forms"},{val:"₹2L+",label:"Monthly Savings"}],
+steps:[
+{num:"STEP 01",title:"Post-Match Diesel Submission",desc:"Crew member sends diesel meter photos and readings via WhatsApp right after the match. No paper forms needed.",goldTag:"WhatsApp Report",tags:["OCR","WhatsApp API"],mockup:"whatsapp",wa:{contact:"Dinesh P.",sub:"Power Crew • Chepauk",msgs:[
+{t:"in",text:"Post-match diesel report:\n\n📸 [Meter photo before match]\n📸 [Meter photo after match]\n\nDG Set: CAT 500kVA\nBefore: 342L\nAfter: 285L\nUsed: 57L\nRuntime: 5.5 hrs"},
+{t:"out",text:"✅ Diesel Report Logged!\n\n🏟️ Chepauk — CSK vs MI\n📅 Mar 14, 2026\n⛽ Consumed: 57L\n⏱️ Runtime: 5.5 hrs\n📊 Rate: 10.4 L/hr\n\n✅ Within normal range (9-12 L/hr)\n📊 Dashboard updated",time:"11:45 PM"},
+{t:"in",text:"Also topped up 80L for tomorrow's backup"},
+{t:"out",text:"📝 Logged: +80L refill\n📊 Current level: 365L (73% capacity)\n✅ Sufficient for 2 matches",time:"11:47 PM"}
+]}},
+{num:"STEP 02",title:"Anomaly Detection — Leakage Alert",desc:"AI compares consumption across matches and venues. Flags unusual spikes immediately.",goldTag:"Anomaly Detection",tags:["LLM Analysis","Alert"],mockup:"whatsapp",wa:{contact:"Murali (CEO)",sub:"Infield Ops Bot",msgs:[
+{t:"out",text:"⚠️ DIESEL ANOMALY DETECTED\n━━━━━━━━━━━━\n\n🏟️ Eden Gardens, Kolkata\n📅 Mar 16 — KKR vs SRH\n\n⛽ Consumed: 94L\n⏱️ Runtime: 5 hrs\n📊 Rate: 18.8 L/hr\n\n🚨 Expected: 10-12 L/hr\n📈 76% above benchmark\n\n🔍 Possible causes:\n• Fuel line leak\n• Generator fault\n• Unauthorized usage\n\n➡️ Recommend: On-site inspection before next match",time:"7:00 AM"},
+{t:"in",text:"Send someone to check the DG set"},
+{t:"out",text:"✅ Dispatched Ramesh D. for inspection\n📅 Today, 10:00 AM\n📍 Eden Gardens, DG Room B\n\nWill report findings via this chat.",time:"7:02 AM"}
+]}},
+{num:"STEP 03",title:"Optimization Dashboard",desc:"AI analyzes consumption patterns across all venues and suggests optimal fuel allocation for upcoming fixtures.",goldTag:"AI Optimization",tags:["Dashboard","Predictive"],mockup:"dashboard",dash:{title:"Diesel Intelligence — All Venues",tasks:[
+{icon:"🏟️",title:"Chepauk, Chennai",sub:"Avg: 10.4 L/hr • Status: Normal",s:"done"},
+{icon:"🏟️",title:"Wankhede, Mumbai",sub:"Avg: 11.2 L/hr • Status: Normal",s:"done"},
+{icon:"🚨",title:"Eden Gardens, Kolkata",sub:"Avg: 18.8 L/hr • Status: ANOMALY",s:"pending"},
+{icon:"🏟️",title:"Chinnaswamy, Bangalore",sub:"Avg: 9.8 L/hr • Status: Efficient",s:"done"},
+{icon:"📊",title:"Month-to-Date Total",sub:"1,840L consumed • ₹1,65,600 cost",s:"done"},
+{icon:"💡",title:"AI Recommendation",sub:"Shift to solar backup at Chinnaswamy → save 35%",s:"running"}
+]}},
+{num:"STEP 04",title:"Auto-Generated Monthly Report",desc:"End-of-month report with consumption trends, cost analysis, anomalies, and optimization recommendations — auto-sent to leadership.",goldTag:"Auto-Report",tags:["LLM","PDF Generation"],mockup:"gdoc",gdoc:{title:"Diesel Consumption Report — March 2026",content:"<h4>Monthly Diesel Report</h4><p style='text-align:center;color:var(--text-dim);font-size:11px;margin-bottom:12px;'>Infield Sports • March 2026 • All Venues</p><p><strong>Total Consumed:</strong> <span class='gdoc-highlight'>4,280L</span> across 12 venues</p><p><strong>Total Cost:</strong> <span class='gdoc-highlight'>₹3,85,200</span></p><p><strong>Matches Covered:</strong> <span class='gdoc-highlight'>28 matches</span></p><hr style='border:none;border-top:1px solid rgba(255,255,255,0.1);margin:12px 0;'><p><strong>Efficiency:</strong></p><p>✅ Best: Chinnaswamy — <span class='gdoc-highlight'>9.8 L/hr</span></p><p>⚠️ Worst: Eden Gardens — <span class='gdoc-highlight'>18.8 L/hr</span> (leak fixed Mar 17)</p><p>📊 Fleet Average: <span class='gdoc-highlight'>10.6 L/hr</span></p><hr style='border:none;border-top:1px solid rgba(255,255,255,0.1);margin:12px 0;'><p><strong>AI Recommendations:</strong></p><p>1. Solar backup at Chinnaswamy — save ₹42K/month</p><p>2. Replace DG-3 at Eden Gardens — 15% above benchmark</p><p>3. Bulk procurement from IOC — ₹2.5/L discount available</p>"}}
+]},
+{id:"flow-3",title:"LED Equipment Health & Logistics",dept:"Technical & Inventory",desc:"Track LED panels across venues. Technicians report issues via WhatsApp photos — Vision AI diagnoses, creates tickets, and manages the full equipment lifecycle.",
+overview:[
+{num:"1",title:"Issue Reported",desc:"Technician sends photo of damaged LED panel via WhatsApp"},
+{num:"2",title:"Vision AI Diagnoses",desc:"AI identifies issue — dead pixels, panel crack, cable fault"},
+{num:"3",title:"Auto-Ticket Created",desc:"Service ticket with diagnosis, priority, and assignment"},
+{num:"4",title:"Inventory Check",desc:"AI checks nearest warehouse for replacement panels"},
+{num:"5",title:"Replacement Dispatched",desc:"Logistics triggered — panel shipped to venue"},
+{num:"6",title:"Health Dashboard",desc:"Real-time view of all LED assets across all stadiums"}
+],outcome:"Equipment issues resolved 3x faster. Zero untracked assets. Preventive maintenance reduces failures by 40%.",
+manual:[
+{icon:"❌",text:"Technician calls office to describe problem verbally"},
+{icon:"❌",text:"No photo documentation — diagnosis requires site visit"},
+{icon:"❌",text:"Inventory tracked on Excel — often outdated"},
+{icon:"❌",text:"Replacement panels shipped from wrong warehouse"},
+{icon:"❌",text:"Same panel fails repeatedly — no pattern detection"}
+],ai:[
+{icon:"✅",text:"Photo on WhatsApp → AI diagnosis in seconds"},
+{icon:"✅",text:"Auto-ticket with priority and assignment"},
+{icon:"✅",text:"Real-time inventory across all warehouses"},
+{icon:"✅",text:"Nearest replacement auto-identified and dispatched"},
+{icon:"✅",text:"AI detects failure patterns — preventive alerts"}
+],metrics:[{val:"3x",label:"Faster Resolution"},{val:"40%",label:"Fewer Failures"},{val:"100%",label:"Asset Tracking"},{val:"30sec",label:"AI Diagnosis"}],
+steps:[
+{num:"STEP 01",title:"Photo → AI Diagnosis",desc:"Technician spots a faulty LED panel during setup and sends photos. Vision AI instantly diagnoses the issue.",goldTag:"Vision AI",tags:["WhatsApp API","Image Analysis"],mockup:"whatsapp",wa:{contact:"Meena R.",sub:"LED Tech • Wankhede",msgs:[
+{t:"in",text:"Dead pixels on perimeter panel P-14, Section B:\n\n📸 [Close-up of dead pixel cluster]\n📸 [Full panel view showing location]",doc:true},
+{t:"out",text:"🔍 AI Diagnosis Complete\n\n📺 Panel: P-14 (96x48 module)\n📍 Section B, Wankhede Stadium\n\n🏷️ Issue: Dead Pixel Cluster\n📊 Affected: 12% of module area\n⚡ Severity: MEDIUM\n🛡️ Warranty: ACTIVE (exp. Sep 2027)\n\n🔧 Recommended: Module replacement\n📦 Nearest stock: Mumbai warehouse (2 units)\n\n🎫 Ticket: LED-2026-0341\n👤 Assigned: Ajay V.",time:"2:15 PM"},
+{t:"in",text:"Can we fix before tonight's match?"},
+{t:"out",text:"✅ Yes — Ajay picking up replacement now.\n📍 Mumbai warehouse → Wankhede: 35 min\n⏰ ETA: 3:00 PM\n🔧 Swap time: ~20 min\n\nYou'll be live by 3:30 PM 👍",time:"2:17 PM"}
+]}},
+{num:"STEP 02",title:"Inventory & Logistics Dashboard",desc:"Real-time view of all LED assets — what's deployed, what's in transit, what needs repair.",goldTag:"Asset Tracking",tags:["Inventory","Real-Time"],mockup:"dashboard",dash:{title:"LED Asset Manager — All Venues",tasks:[
+{icon:"📺",title:"Perimeter Panels (Active)",sub:"248 panels across 8 venues • 97% healthy",s:"done"},
+{icon:"📺",title:"Sight Screens (Active)",sub:"16 screens across 8 venues • 100% healthy",s:"done"},
+{icon:"🔧",title:"In Repair",sub:"6 panels at Chennai service center",s:"running"},
+{icon:"📦",title:"In Transit",sub:"2 panels Mumbai → Wankhede (ETA 3:00 PM)",s:"running"},
+{icon:"🏪",title:"Warehouse Stock",sub:"Chennai: 18 | Mumbai: 12 | Delhi: 8 | Kolkata: 6",s:"done"},
+{icon:"⚠️",title:"Preventive Alert",sub:"Batch P-200 series — 3 failures in 2 months",s:"pending"}
+]}},
+{num:"STEP 03",title:"Preventive Maintenance Alert",desc:"AI detects patterns — same batch of panels failing repeatedly. Triggers proactive inspection across all venues using that batch.",goldTag:"Predictive AI",tags:["Pattern Detection","Proactive"],mockup:"whatsapp",wa:{contact:"Murali (CEO)",sub:"Infield Ops Bot",msgs:[
+{t:"out",text:"🔔 LED Pattern Alert\n━━━━━━━━━━━━\n\n📺 Batch: P-200 Series (GoGreen v3)\n🏭 Manufactured: Aug 2024\n\n📊 Failure Pattern:\n• P-204 — Wankhede, dead pixels (Mar 5)\n• P-211 — Chepauk, color shift (Mar 10)\n• P-207 — Eden Gardens, flicker (Mar 14)\n\n⚠️ 3 failures in 10 days\n📍 18 panels from this batch across 5 venues\n\n➡️ Recommend: Full batch inspection\n📅 Scheduled: Before next match cycle",time:"8:00 AM"},
+{t:"in",text:"Go ahead, inspect all P-200 panels"},
+{t:"out",text:"✅ Inspection scheduled across 5 venues\n📅 Mar 18-20\n👥 3 technicians assigned\n\nWill report findings per venue.",time:"8:02 AM"}
+]}},
+{num:"STEP 04",title:"Post-Match Equipment Report",desc:"Auto-generated report after every match — panel health, issues found, actions taken, recommendations.",goldTag:"Auto-Report",tags:["Auto-Generated","PDF"],mockup:"gdoc",gdoc:{title:"LED Health Report — Wankhede, Mar 14",content:"<h4>Post-Match LED Report</h4><p style='text-align:center;color:var(--text-dim);font-size:11px;margin-bottom:12px;'>GT vs LSG • Wankhede Stadium • March 14, 2026</p><p><strong>Total Panels:</strong> <span class='gdoc-highlight'>32 perimeter + 2 sight screens</span></p><p><strong>Health Score:</strong> <span class='gdoc-highlight'>96.8%</span></p><hr style='border:none;border-top:1px solid rgba(255,255,255,0.1);margin:12px 0;'><p>✅ 31/32 perimeter panels — No issues</p><p>🔧 P-14 — Replaced (dead pixels) — <span class='gdoc-highlight'>Fixed pre-match</span></p><p>✅ 2/2 sight screens — Perfect</p><p>✅ BrihManas sync — All 42 sponsor creatives played</p><p>✅ Brightness: 7200 nits sustained</p><hr style='border:none;border-top:1px solid rgba(255,255,255,0.1);margin:12px 0;'><p><strong>Runtime:</strong> <span class='gdoc-highlight'>6.2 hours</span></p><p><strong>Power Draw:</strong> <span class='gdoc-highlight'>76W avg/panel</span> (GoGreen spec: 76W ✅)</p>"}}
+]},
+{id:"flow-4",title:"Multi-Venue Travel & Logistics",dept:"HR & Logistics",desc:"For tournaments like IPL and Asia Cup, crew moves across cities daily. AI auto-plans travel, hotels, and ground transport from the match schedule.",
+overview:[
+{num:"1",title:"Schedule Analyzed",desc:"AI maps crew-to-venue assignments across the full tournament"},
+{num:"2",title:"Travel Auto-Booked",desc:"Flights, trains, hotels booked based on shortest routes"},
+{num:"3",title:"Crew Notified",desc:"Each crew gets full itinerary via WhatsApp"},
+{num:"4",title:"Change Management",desc:"Schedule changes → travel auto-adjusted, crew re-notified"},
+{num:"5",title:"Expense Auto-Logged",desc:"Bills submitted via WhatsApp — auto-categorized, approved"},
+{num:"6",title:"CEO Travel View",desc:"Single dashboard: who's where, travel status, costs"}
+],outcome:"Travel planning from 4 hours to 5 minutes. Zero missed connections. 20% cost savings via smart routing.",
+manual:[
+{icon:"❌",text:"Admin manually books flights for 20+ crew members"},
+{icon:"❌",text:"Schedule changes = hours of rebooking chaos"},
+{icon:"❌",text:"No single view of where everyone is"},
+{icon:"❌",text:"Expense reports submitted weeks late"},
+{icon:"❌",text:"Crew sometimes stranded due to booking errors"}
+],ai:[
+{icon:"✅",text:"Auto-booking from match schedule in minutes"},
+{icon:"✅",text:"Schedule change → instant travel adjustment"},
+{icon:"✅",text:"Real-time crew location tracking"},
+{icon:"✅",text:"Expense auto-logged via WhatsApp photos"},
+{icon:"✅",text:"Smart routing saves 20% on travel costs"}
+],metrics:[{val:"5min",label:"Planning Time"},{val:"20%",label:"Cost Savings"},{val:"0",label:"Missed Flights"},{val:"100%",label:"Expense Tracking"}],
+steps:[
+{num:"STEP 01",title:"Auto-Travel Planning",desc:"AI reads the tournament schedule and auto-generates optimal travel plans for each crew member across venues.",goldTag:"Smart Routing",tags:["Schedule RAG","Booking API"],mockup:"whatsapp",wa:{contact:"Suresh M.",sub:"Travel Itinerary",msgs:[
+{t:"out",text:"✈️ Your Travel Plan — Week 12\n━━━━━━━━━━━━\n\n📅 Mar 14 (Sat)\n🏟️ Chepauk, Chennai — CSK vs MI\n🏨 Hotel Radisson, Mount Road\n   Check-in: 1:00 PM\n\n📅 Mar 15 (Sun)\n✈️ Chennai → Kolkata\n   IndiGo 6E-284 • 8:30 AM\n   Arrive: 11:00 AM\n🏟️ Eden Gardens — KKR vs SRH (3:30 PM)\n🏨 Hotel Kenilworth, Park St\n\n📅 Mar 17 (Tue)\n✈️ Kolkata → Mumbai\n   Air India AI-764 • 10:00 AM\n🏟️ Wankhede — MI vs RR (7:30 PM)\n\n💰 Total budget: ₹18,400",time:"10:00 AM"},
+{t:"in",text:"Can I get a later flight on the 15th? Need to finish teardown"},
+{t:"out",text:"✅ Changed to IndiGo 6E-290\n🕐 Departs: 11:30 AM\n📍 Arrive Kolkata: 2:00 PM\n⏰ Still 1.5hrs before match\n\n💰 Same fare — no change fee 👍",time:"10:03 AM"}
+]}},
+{num:"STEP 02",title:"Schedule Change → Auto-Adjust",desc:"When a match is rescheduled or venue changes, AI automatically adjusts all travel bookings and re-notifies crew.",goldTag:"Change Mgmt",tags:["Auto-Adjust","Re-Notify"],mockup:"whatsapp",wa:{contact:"All Kolkata Crew",sub:"Broadcast • 6 crew",msgs:[
+{t:"out",text:"🔄 SCHEDULE CHANGE\n━━━━━━━━━━━━\n\n❌ Mar 16 — KKR vs SRH\n   Eden Gardens, 3:30 PM\n\n✅ MOVED TO:\n📅 Mar 17 — KKR vs SRH\n🏟️ Eden Gardens, 7:30 PM\n\n✈️ Travel Auto-Updated:\n• Flights rebooked (no cost change)\n• Hotels extended by 1 night\n• Ground transport adjusted\n\nNo action needed from you 🙏",time:"6:00 PM"},
+{t:"out",text:"Your updated itinerary has been sent individually.\n\nQuestions? Reply here — 24/7",time:"6:01 PM"}
+]}},
+{num:"STEP 03",title:"Expense Auto-Logging",desc:"Crew submits bills via WhatsApp photos. AI extracts amounts, categorizes, and logs them — no paper expense reports.",goldTag:"Auto-Expense",tags:["OCR","Auto-Categorize"],mockup:"whatsapp",wa:{contact:"Karthik S.",sub:"Team Lead • Mumbai",msgs:[
+{t:"in",text:"📸 [Hotel bill photo]\n📸 [Cab receipt photo]\n📸 [Dinner bill photo]"},
+{t:"out",text:"💰 Expenses Logged!\n\n🏨 Hotel Kenilworth: ₹4,200\n🚕 Airport → Hotel: ₹850\n🍽️ Team Dinner: ₹2,100\n━━━━━━━━━━━━\n📊 Total: ₹7,150\n🏷️ Trip: Kolkata, Mar 15-16\n\n✅ Auto-approved (within policy)\n📧 Finance notified",time:"9:30 PM"},
+{t:"in",text:"Forgot — also had a cab to the stadium"},
+{t:"out",text:"📸 Send the receipt and I'll add it!",time:"9:32 PM"}
+]}},
+{num:"STEP 04",title:"CEO Travel Dashboard",desc:"Murali sees a single view: who's where right now, upcoming travel, costs per venue, and budget utilization.",goldTag:"Travel Overview",tags:["Dashboard","Real-Time"],mockup:"dashboard",dash:{title:"Travel Command — IPL Week 12",tasks:[
+{icon:"✈️",title:"Active Travel Today",sub:"4 crew in transit • 2 flights, 1 train, 1 cab",s:"running"},
+{icon:"🏟️",title:"Chennai — 6 crew",sub:"All arrived • Hotel checked in • Match tonight",s:"done"},
+{icon:"🏟️",title:"Mumbai — 5 crew",sub:"Arriving tomorrow • Flights booked",s:"pending"},
+{icon:"🏟️",title:"Kolkata — 4 crew",sub:"Match rescheduled • Hotels extended",s:"running"},
+{icon:"💰",title:"Week 12 Budget",sub:"₹1,84,000 / ₹2,50,000 (73.6% utilized)",s:"done"},
+{icon:"📊",title:"Season Total",sub:"₹18.4L spent • 20% below budget 🎉",s:"done"}
+]}}
+]}
+];
+
+function renderWA(wa) {
+  const msgs = wa.msgs.map(m => {
+    const cls = m.t==='in'?'in':'out';
+    const doc = m.doc?'doc':'';
+    return `<div class="wa-msg ${cls} ${doc}">${m.text.replace(/\n/g,'<br>')}${m.time?`<div class="time">${m.time} ${m.t==='out'?'<span class="check">✓✓</span>':''}</div>`:''}</div>`;
+  }).join('');
+  return `<div class="wa-frame"><div class="wa-top"><div class="wa-avatar">${wa.contact[0]}</div><div class="wa-info"><h4>${wa.contact}</h4><span>${wa.sub}</span></div></div><div class="wa-msgs">${msgs}</div></div>`;
+}
+function renderDash(d) {
+  const tasks = d.tasks.map(t => `<div class="task"><div class="task-icon">${t.icon}</div><div class="task-content" style="flex:1;"><h5>${t.title}</h5><span>${t.sub}</span></div><div class="task-status ${t.s}">${t.s}</div></div>`).join('');
+  return `<div class="dash-frame"><div class="dash-titlebar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span>${d.title}</span></div><div class="dash-body">${tasks}</div></div>`;
+}
+function renderGDoc(d) {
+  return `<div class="gdoc-frame"><div class="gdoc-toolbar">📄 ${d.title}</div><div class="gdoc-body">${d.content}</div></div>`;
+}
+
+let html = '';
+flows.forEach((flow, fi) => {
+  const pageBreak = fi > 0 ? 'page-break' : '';
+  html += `<div class="workflow-page ${pageBreak}" id="${flow.id}">`;
+  html += `<div class="workflow-header fade-up"><div class="workflow-num">Workflow ${fi+1} — ${flow.dept}</div><h2 class="workflow-title">${flow.title}</h2><p class="workflow-desc">${flow.desc}</p></div>`;
+
+  html += `<div class="overview-section"><h3>Process Overview</h3><div class="overview-grid">`;
+  flow.overview.forEach(n => {
+    html += `<div class="overview-node fade-up"><div class="overview-node-num">${n.num}</div><div><h5>${n.title}</h5><span>${n.desc}</span></div></div>`;
+  });
+  html += `</div><div class="overview-outcome fade-up"><h5>Result</h5><p>${flow.outcome}</p></div></div>`;
+
+  html += `<div class="comparison-section fade-up"><h3>Current vs Intelligence Layer</h3><div class="comparison-grid"><div class="comparison-col manual"><div class="comparison-col-title">Today (Manual)</div>`;
+  flow.manual.forEach(m => html += `<div class="comparison-item">${m.icon} ${m.text}</div>`);
+  html += `</div><div class="comparison-col ai"><div class="comparison-col-title">With Intelligence Layer</div>`;
+  flow.ai.forEach(a => html += `<div class="comparison-item">${a.icon} ${a.text}</div>`);
+  html += `</div></div><div class="comparison-metrics fade-up">`;
+  flow.metrics.forEach(m => html += `<div class="metric"><div class="val">${m.val}</div><div class="label">${m.label}</div></div>`);
+  html += `</div></div>`;
+
+  flow.steps.forEach(step => {
+    html += `<div class="step-section page-break fade-up"><div class="step-header"><div class="step-num">${step.num}</div><div class="step-title">${step.title}</div></div>`;
+    html += `<p class="step-desc">${step.desc}</p>`;
+    html += `<div class="step-tags"><span class="tag gold">${step.goldTag}</span>`;
+    step.tags.forEach(t => html += `<span class="tag normal">${t}</span>`);
+    html += `</div>`;
+    if (step.mockup === 'whatsapp') html += renderWA(step.wa);
+    else if (step.mockup === 'dashboard') html += renderDash(step.dash);
+    else if (step.mockup === 'gdoc') html += renderGDoc(step.gdoc);
+    html += `</div>`;
+  });
+
+  html += `</div>`;
+});
+
+document.getElementById('content').innerHTML = html;
+
+// Sticky tab nav
+const tabNav = document.getElementById('tabNav');
+const tabLinks = document.querySelectorAll('.tab-link');
+const flowSections = document.querySelectorAll('.workflow-page');
+const cover = document.querySelector('.cover');
+
+function updateNav() {
+  const coverBottom = cover.getBoundingClientRect().bottom;
+  tabNav.classList.toggle('visible', coverBottom < 0);
+  let activeId = '';
+  flowSections.forEach(section => {
+    if (section.getBoundingClientRect().top < 200) activeId = section.id;
+  });
+  tabLinks.forEach(link => {
+    link.classList.toggle('active', link.dataset.flow === activeId);
+  });
+}
+
+window.addEventListener('scroll', updateNav, { passive: true });
+updateNav();
+
+tabLinks.forEach(link => {
+  link.addEventListener('click', e => {
+    e.preventDefault();
+    const target = document.getElementById(link.dataset.flow);
+    if (target) {
+      const navHeight = tabNav.offsetHeight;
+      const y = target.getBoundingClientRect().top + window.pageYOffset - navHeight - 10;
+      window.scrollTo({ top: y, behavior: 'smooth' });
+    }
+  });
+});
+
+document.querySelectorAll('.cover-flow-chip').forEach((chip, i) => {
+  chip.style.cursor = 'pointer';
+  chip.addEventListener('click', () => {
+    const target = document.getElementById('flow-' + (i + 1));
+    if (target) target.scrollIntoView({ behavior: 'smooth' });
+  });
+});
+
+// Scroll-triggered fade-up animations
+const fadeObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      fadeObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+
+document.querySelectorAll('.fade-up').forEach(el => fadeObserver.observe(el));
+</script>
+</body>
+</html>
